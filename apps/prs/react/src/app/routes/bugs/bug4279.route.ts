@@ -1,9 +1,10 @@
-import { Route } from "../../route";
+import { Bug4279Route } from "../../../routes/bugs/bug4279";
+import type { PrRouteDefinition } from "../../route-manifest";
 
-export const route: Route = {
-  path: "bug4279",
-  label: "Bug 4279: File upload card button names",
-  description:
-    "Every Remove button was named \"Remove\", so a list of files could not be navigated by button name. Remove and Cancel are now named after their file in the uploaded, uploading, and error states.",
-  page: () => import("../../../routes/bugs/bug4279"),
-};
+export default {
+  type: "bug",
+  id: "bug4279",
+  path: "bugs/bug4279",
+  component: Bug4279Route.element.type,
+  title: "Bug 4279: File upload card button names",
+} satisfies PrRouteDefinition;
