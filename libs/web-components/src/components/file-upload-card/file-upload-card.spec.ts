@@ -88,6 +88,36 @@ it("shows an error status", async () => {
   expect(button?.getAttribute("variant")).toBe("destructive");
 })
 
+it("names the Remove button after the file when uploaded", async () => {
+  const { queryByTestId } = render(FileUploadCard, {
+    filename: "payslip.pdf",
+    size: 1e6,
+    progress: 100,
+  })
+  const button = queryByTestId("actions")?.querySelector("goa-button");
+  expect(button?.getAttribute("arialabel")).toBe("Remove payslip.pdf");
+})
+
+it("names the Cancel button after the file while uploading", async () => {
+  const { queryByTestId } = render(FileUploadCard, {
+    filename: "payslip.pdf",
+    size: 1e6,
+    progress: 10,
+  })
+  const button = queryByTestId("actions")?.querySelector("goa-button");
+  expect(button?.getAttribute("arialabel")).toBe("Cancel payslip.pdf");
+})
+
+it("names the Cancel button after the file on error", async () => {
+  const { queryByTestId } = render(FileUploadCard, {
+    filename: "payslip.pdf",
+    size: 1e6,
+    error: "Failed",
+  })
+  const button = queryByTestId("actions")?.querySelector("goa-button");
+  expect(button?.getAttribute("arialabel")).toBe("Cancel payslip.pdf");
+})
+
 it("handles error button click", async () => {
   const { queryByTestId } = render(FileUploadCard, {
     filename: "some-file.png",

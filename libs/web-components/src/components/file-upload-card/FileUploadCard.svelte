@@ -148,7 +148,8 @@
         <goa-button
           type="tertiary"
           size="compact"
-          on:click={() => dispatch("_cancel")}
+          arialabel={`${_translations.fileUploadCard.cancel} ${filename}`}
+            on:click={() => dispatch("_cancel")}
           >{_translations.fileUploadCard.cancel}</goa-button
         >
       {:else if _status === "uploaded"}
@@ -156,14 +157,16 @@
           type="tertiary"
           size="compact"
           on:click={() => dispatch("_delete")}
-          leadingicon="trash">{_translations.fileUploadCard.remove}</goa-button
+          arialabel={`${_translations.fileUploadCard.remove} ${filename}`}
+            leadingicon="trash">{_translations.fileUploadCard.remove}</goa-button
         >
       {:else if _status === "error"}
         <goa-button
           type="tertiary"
           size="compact"
           on:click={() => dispatch("_delete")}
-          variant="destructive"
+          arialabel={`${_translations.fileUploadCard.cancel} ${filename}`}
+            variant="destructive"
           >{_translations.fileUploadCard.cancel}</goa-button
         >
       {/if}
